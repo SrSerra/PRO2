@@ -137,8 +137,23 @@ public:
   //       Si la pila té només un element, llavors elimina aquest element.
   //       Si la pila no té cap element, llavors no canvia res.
   // Descomenteu les següents dues linies i implementeu el mètode:
-  // void pop2() {
-  // }
+  void pop2() {
+    if (ptopitem == nullptr) return;
+    
+    if (ptopitem->next == nullptr) {
+      Item* eliminar = ptopitem;
+      ptopitem = ptopitem->next;
+      delete eliminar;
+      --_size;
+    }
+    else {
+      Item* eliminar = ptopitem->next;
+      ptopitem->next = eliminar->next;
+      delete eliminar;
+      --_size;
+    }
+    return;
+  }
   
 };
 

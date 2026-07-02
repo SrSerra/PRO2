@@ -118,8 +118,16 @@ public:
   //       ha estat mogut cap a la última posició.
   //       En el cas en que la cua no tingués cap element, res ha canviat.
   // Descomenteu les següents dues linies i implementeu la funció:
-  // void moveFrontToLast() {
-  // }
+  void moveFrontToLast() {
+    if (_size < 2) return;
+    
+    Item* second = first->next;
+    last->next = first;
+    first->next = nullptr;
+    last = first;
+    first = second;
+    if (_size == 2) first->next = last;
+  }
 };
 
 

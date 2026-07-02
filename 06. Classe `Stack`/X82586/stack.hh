@@ -135,8 +135,17 @@ public:
   // Pre: El paràmetre implícit és una pila amb com a mínim dos elements.
   // Post: Els dos valors del cim de la pila s'han intercanviat.
   // Descomenteu les següents dues linies i implementeu la funció:
-  // void swap2Topmost() {
-  // }
+  void swap2Topmost() {
+    Item* primer = ptopitem;
+    Item* segon = ptopitem->next;
+
+    if (segon->next == nullptr) primer->next = nullptr;
+    else primer->next = segon->next;
+
+    ptopitem = segon;
+    segon->next = primer;
+    return;
+  }
   
 };
 

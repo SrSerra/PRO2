@@ -142,8 +142,18 @@ public:
   //       Si s era més llarga que la pila implícita, llavors aquells elements
   //       extres de s han estat ignorats.
   // Descomenteu les següents dues linies i implementeu la funció:
-  // void operator+=(const Stack<T> &s) {
-  // }
+  void operator+=(const Stack<T> &s) {
+    if (ptopitem == nullptr || s.ptopitem == nullptr) return;
+    
+    Item* actual = ptopitem;
+    Item* actual_s = s.ptopitem;
+
+    while (actual != nullptr && actual_s != nullptr) {
+      actual->value += actual_s->value;
+      actual = actual->next;
+      actual_s = actual_s->next;
+    }
+  }
   
 };
 

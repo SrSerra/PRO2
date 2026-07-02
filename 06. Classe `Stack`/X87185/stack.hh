@@ -136,8 +136,25 @@ public:
   // Post: La primera ocurrència de 'value' en la pila implícita ha estat esborrada.
   //       Si no hi havia cap ocurrència de 'value', llavors no ha canviat res.
   // Descomenteu les següents dues linies i implementeu la funció:
-  // void removeFirstOccurrence(T value) {
-  // }
+  void removeFirstOccurrence(T value) {
+    if (ptopitem == nullptr) return;
+    
+    Item* actual = ptopitem;
+    Item* previ = nullptr;
+
+    while (actual != nullptr && actual->value != value) {
+      previ = actual;
+      actual = actual->next;
+    }
+
+    if (actual != nullptr) {
+      Item* aux = actual;
+      if (previ != nullptr) previ->next = actual->next;
+      else ptopitem = actual->next;
+      delete aux;
+      --_size;
+    }
+  }
   
 };
 
