@@ -141,10 +141,23 @@ public:
   //       En canvi, en el cas k<m, aquest és el resultat:
   //          [a1,...,an,b{m-k+1},...,bm] és el contingut del paràmetre implícit.
   //          [b1,...,b{m-k}] és el contingut de s.
-  // Descomenteu les següents dues linies i implementeu el mètode:
-  // void move(Stack<T> &s, int k) {
-  // ...
-  // }
+
+  void take(Stack<T> &s, int k) {
+    int amoure = k;
+    if (amoure > s._size) amoure = s._size;
+    if (amoure == 0) return;
+
+    Item* ultim_tros = s.ptopitem;
+    for (int i = 1; i < amoure; ++i) ultim_tros = ultim_tros->next;
+
+    Item* primer_resta = ultim_tros->next;
+    ultim_tros->next = ptopitem;
+    ptopitem = s.ptopitem;
+    s.ptopitem = primer_resta;
+
+    _size += amoure;
+    s._size -= amoure;
+  }
 
   
 };

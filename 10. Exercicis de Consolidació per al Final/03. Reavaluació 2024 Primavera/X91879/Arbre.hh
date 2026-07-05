@@ -162,10 +162,22 @@ public:
   // Pre: El paràmetre implícit representa un arbre no buit.
   // Post: Retorna el nombre de fulles de l'arbre representat pel paràmetre implícit
   //       que tenen el mateix valor que l'arrel.
-  // Descomenteu les següents dues linies i implementeu el mètode:
-  // int numLeavesLikeRoot() const{
-  // }
+
+  int numLeavesLikeRoot() const{
+    if (primer_node == nullptr) return 0;
+    int arrel = primer_node->info;
+    return aux_numLeavesLikeRoot(primer_node, arrel);
+  }
+
 private:
 
-  // Afegiu alguna funció auxiliar si ho considereu oportú.
+  int static aux_numLeavesLikeRoot(const node_arbre* n, int arrel){
+    if (n == nullptr) return 0;
+
+    int esq = aux_numLeavesLikeRoot(n->segE, arrel);
+    int dre = aux_numLeavesLikeRoot(n->segD, arrel);
+
+    if (n->segE == nullptr && n->segD == nullptr && n->info == arrel) return 1 + esq + dre;
+    return esq + dre;
+  }
 };

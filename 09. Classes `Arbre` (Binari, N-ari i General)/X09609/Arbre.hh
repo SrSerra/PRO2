@@ -15,7 +15,7 @@ private:
 
   node_arbre* primer_node;
 
-  // especificació operacions privades
+  // especificaciï¿½ operacions privades
 
 static node_arbre* copia_node_arbre(node_arbre* m) { 
     /* Pre: cert */
@@ -147,7 +147,7 @@ public:
     return (primer_node==NULL);
   }
 
- // Extensión -----------------------------------------------------
+ // Extensiï¿½n -----------------------------------------------------
 
   void inc (const T &k) { 
     /* Pre: a=A; el tipus T te l'operacio suma */
@@ -228,6 +228,21 @@ static void sumar(node_arbre* m, node_arbre* n)
   {
     asum.primer_node = new node_arbre;
     sumar(primer_node,asum.primer_node);
+  }
+
+  void aux_sub_arrel(Arbre& asub, node_arbre* n, const T& x) {
+    if (n == nullptr) asub.primer_node = n;
+    if (n->info == x) asub.primer_node = n;
+
+    node_arbre* esq = aux_sub_arrel(asub, n->segE, x);
+    if (esq->info == x) asub.primer_node = esq;
+
+    node_arbre* dre = aux_sub_arrel(asub, n->segD, x);
+    if (dre->info == x) asub.primer_node = dre;
+  }
+  
+  void sub_arrel(Arbre& asub, const T& x) {
+    aux_sub_arrel(asub, primer_node, x);
   }
 
 

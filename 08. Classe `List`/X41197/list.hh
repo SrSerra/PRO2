@@ -517,9 +517,22 @@ public:
   // Post: it continua apuntant al mateix element, el qual ha estat mogut al final
   //       de la llista. No s'ha creat ni eliminat memòria.
   //       En el cas en que l'element apuntat per it ja era l'últim, res ha canviat.
-  // Descomenteu les següents dues linies i implementeu el mètode:
-  // void moveToEnd(iterator &it) {
-  // }
+
+  void moveToEnd(iterator &it) {
+    if (_size < 2) return;
+    if (itemsup.prev == it.pitem) return;
+
+    Item* element = it.pitem;
+    Item* ultim = itemsup.prev;
+
+    element->prev->next = element->next;
+    element->next->prev = element->prev;
+
+    ultim->next = element;
+    element->prev = ultim;
+    element->next = &itemsup;
+    itemsup.prev = element;
+  }
   
 };
 

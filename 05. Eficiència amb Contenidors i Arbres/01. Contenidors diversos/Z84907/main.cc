@@ -9,18 +9,7 @@ using namespace std;
  * @param in Un `stream` d'entrada d'on llegir les paraules
  * @returns `true` si la seqüència llegida de `in` és una pàgina HTML, `false` altrament.
  */
-bool is_correct_html(istream& in); /* 
-{
-    string word;
-    ...
-    // Llegeix cada paraula del canal d'entrada `in` mentre es pugui
-    while (in >> word) {
-        ...
-    }
-    ...
-}
-
-*/
+bool is_correct_html(istream& in);
 
 
 int main() {

@@ -15,7 +15,7 @@ private:
 
   node_arbre* primer_node;
 
-  // especificació operacions privades
+  // especificaciï¿½ operacions privades
 
 static node_arbre* copia_node_arbre(node_arbre* m) { 
     /* Pre: cert */
@@ -147,7 +147,19 @@ public:
     return (primer_node==NULL);
   }
 
- // Extensión -----------------------------------------------------
+ // Extensiï¿½n -----------------------------------------------------
+  T static aux_max_suma_cami(node_arbre* n) {
+    if (n == nullptr) return 0;
+    
+    T esq = aux_max_suma_cami(n->segE);
+    T dre = aux_max_suma_cami(n->segD);
+
+    return max(esq, dre) + n->info;
+  }
+  
+  T max_suma_cami() const {
+    return aux_max_suma_cami(primer_node);
+  }
 
   #include "program.hh"
 

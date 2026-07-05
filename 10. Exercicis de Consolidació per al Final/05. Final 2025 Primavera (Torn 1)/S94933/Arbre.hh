@@ -189,19 +189,85 @@ class Arbre {
     //   Feu la vostra implementació aquí
     //   👇🏻👇🏻👇🏻
 
- public:
-    /**
-     * @brief Determina si un arbre està ordenat.
-     *
-     * L'arbre està ordenat si és buit, o bé si l'arrel és estrictament 
-     * menor que tots els elements fills, tant del fill esquerre com 
-     * del dret, i els elements del fill dret són tots estrictament majors 
-     * que els de l'esquerre. Alhora, els fills han de ser també arbres 
-     * ordenats.
-     *
-     * @returns `true` si l'arbre està ordenat, `false` altrament.
-     */
-    bool ordered() const;
+    static int maxim(node_arbre* m) {
+        int mx = m->info;
+        if (m->segE != nullptr) {
+            int mx_e = maxim(m->segE);
+            if (mx_e > mx) mx = mx_e;
+        }
+        if (m->segD != nullptr) {
+            int mx_d = maxim(m->segD);
+            if (mx_d > mx) mx = mx_d;
+        }
+        return mx;
+    }
 
-    //////////////////////////////////////////////////////////////////////////////
+    static int minim(node_arbre* m) {
+        int mn = m->info;
+        if (m->segE != nullptr) {
+            int mn_e = minim(m->segE);
+            if (mn_e < mn) mn = mn_e;
+        }
+        if (m->segD != nullptr) {
+            int mn_d = minim(m->segD);
+            if (mn_d < mn) mn = mn_d;
+        }
+        return mn;
+    }
+
+    static bool aux_ordered(node_arbre* m) {
+        if (m == nullptr) return true;
+
+        if (m->segE != nullptr && m->info >= m->segE->info) return false;
+        if (m->segD != nullptr && m->info >= m->segD->info) return false;
+
+        bool esq = aux_ordered(m->segE);
+        bool dre = aux_ordered(m->segD);
+
+        bool fills = true;
+        if (m->segE != nullptr && m->segD != nullptr) fills = maxim(m->segE) < minim(m->segD);
+
+        return esq && dre && fills;
+    }
+
+ public:
+
+    struct Info {
+        bool ordenat;
+        T minV;
+        T maxV;
+    };
+
+    static Info aux_ordered_rec(node_arbre* m) {
+        Info res;
+        res.minV = res.maxV = m->info;
+        bool ok = true;
+
+        bool teE = (m->segE != nullptr);
+        bool teD = (m->segD != nullptr);
+        
+        Info re = {true, m->info, m->info};
+        Info rd = {true, m->info, m->info};
+
+        if (teE) {
+            re = aux_ordered_rec(m->segE);
+            if (!re.ordenat || m->info >= re.minV) ok = false;
+            if (re.minV < res.minV) res.minV = re.minV;
+            if (re.maxV > res.maxV) res.maxV = re.maxV;
+        }
+        if (teD) {
+            rd = aux_ordered_rec(m->segD);
+            if (!rd.ordenat || m->info >= rd.minV) ok = false;
+            if (rd.minV < res.minV) res.minV = rd.minV;
+            if (rd.maxV > res.maxV) res.maxV = rd.maxV;
+        }
+        if (teE && teD && re.maxV >= rd.minV) ok = false;
+
+        res.ordenat = ok;
+        return res;
+    }
+    bool ordered() {
+        if (primer_node == nullptr) return true;
+        return aux_ordered_rec(primer_node).ordenat;
+    }
 };

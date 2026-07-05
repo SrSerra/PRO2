@@ -517,9 +517,22 @@ public:
   // Post: El segon element de la llista s'ha mogut a l'última posició.
   //       Si hi havia menys de tres elements a la llista, llavors res ha canviat.
   //       No s'ha creat ni eliminat memòria.
-  // Descomenteu les següents dues linies i implementeu la funció:
-  // void moveSecondToLast() {
-  // }
+  void moveSecondToLast() {
+    if (_size < 3) return;
+    
+    Item* primer = iteminf.next;
+    Item* segon = primer->next;
+    Item* tercer = segon->next;
+    Item* ultim = itemsup.prev;
+
+    primer->next = segon->next;
+    tercer->prev = primer;
+
+    segon->prev = ultim;
+    segon->next = ultim->next;
+    ultim->next = segon;
+    itemsup.prev = segon;
+  }
   
   
 };

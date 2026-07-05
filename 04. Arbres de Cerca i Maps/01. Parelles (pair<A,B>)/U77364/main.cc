@@ -4,7 +4,12 @@
 #include <map>
 using namespace std;
 
-list<pair<string, int>> all_pairs(map<string, int>& M);
+list<pair<string, int>> all_pairs(map<string, int>& M) {
+    list<pair<string, int>> sortida;
+
+    for (auto element : M) sortida.push_back(element);
+    return sortida;
+}
 
 int main() {
     string s;

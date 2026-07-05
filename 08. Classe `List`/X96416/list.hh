@@ -519,9 +519,34 @@ public:
   //       A part d'això, res més ha canviat.
   //       No s'ha creat ni eliminat memòria.
   //       En els casos particulars en que hi havien 0 o 1 elements a la llista, res ha canviat.
-  // Descomenteu les següents dues linies i implementeu el mètode:
-  // void swapFirstLast() {
-  // }
+
+  void swapFirstLast() {
+    if (_size < 2) return;
+    
+    Item* primer = iteminf.next;
+    Item* ultim = itemsup.prev;
+
+    if (_size == 2) {
+      primer->next = &itemsup;
+      primer->prev = ultim;
+      ultim->next = primer;
+      ultim->prev = &iteminf;
+      iteminf.next = ultim;
+      itemsup.prev = primer;
+      return;
+    }
+
+    primer->next->prev = ultim;
+    ultim->prev->next = primer;
+    primer->prev = ultim->prev;
+    ultim->next = primer->next;
+
+    primer->next = &itemsup;
+    ultim->prev = &iteminf;
+
+    itemsup.prev = primer;
+    iteminf.next = ultim;
+  }
   
   
 };

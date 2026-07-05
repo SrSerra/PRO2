@@ -210,8 +210,8 @@ public:
        el resultat és el p.i. */
     {
       if (pitem == &(plist->itemsup)) {
-        cerr << "Error: ++ on iterator at the end of list" << endl;
-        exit(1);
+        pitem = plist->iteminf.next;
+        return *this;
       }
       pitem = pitem->next;
       return *this;
@@ -238,8 +238,8 @@ public:
        el resultat és el p.i. */
     {
       if (pitem == plist->iteminf.next) {
-       cerr << "Error: --iterator at the beginning of list" << endl;
-       exit(1);
+        pitem = &(plist->itemsup);
+        return *this;
       }
       pitem = pitem->prev;
       return *this;
@@ -360,14 +360,9 @@ public:
   
     // Preincrement
     const_iterator operator++()
-    /* Pre: el p.i apunta a un element E de la llista,
-       que no és el end() */
-    /* Post: el p.i apunta a l'element següent a E,
-       el resultat és el p.i. */
     {
       if (pitem == &(plist->itemsup)) {
-        cerr << "Error: ++iterator at the end of list" << endl;
-        exit(1);
+        pitem = plist->iteminf.next;
       }
       pitem = pitem->next;
       return *this;
@@ -375,48 +370,32 @@ public:
     
     // Postincrement
     const_iterator operator++(int)
-    /* Pre: p.i. = I,
-       el p.i apunta a un element E de la llista, que no és el end() */
-    /* Post: el p.i apunta a l'element següent a E,
-       el resultat és I */
     {
       if (pitem == &(plist->itemsup)) {
-        cerr << "Error: iterator++ at the end of list" << endl;
-        exit(1);
+        pitem = plist->iteminf.next;
       }
       const_iterator aux = *this;
       pitem = pitem->next;
       return aux;
     }
-    
+
     // Predecrement
     const_iterator operator--()
-    /* Pre: el p.i apunta a un element E de la llista que
-       no és el begin() */
-    /* Post: el p.i apunta a l'element anterior a E,
-       el resultat és el p.i. */
     {
       if (pitem == plist->iteminf.next) {
-       cerr << "Error: --iterator at the beginning of list" << endl;
-       exit(1);
+        pitem = plist->itemsup.prev;
       }
       pitem = pitem->prev;
       return *this;
     }
-    
+
     // Postdecrement
     const_iterator operator--(int)
-    /* Pre: p.i. = I,
-       el p.i apunta a un element E de la llista que no és el begin() */
-    /* Post: el p.i apunta a l'element anterior a E,
-       el resultat és I */
     {
       if (pitem == plist->iteminf.next) {
-        cerr << "Error: iterator-- at the beginning of list" << endl;
-        exit(1);
+        pitem = plist->itemsup.prev;
       }
-      const_iterator aux;
-      aux = *this;
+      const_iterator aux = *this;
       pitem = pitem->prev;
       return aux;
     }
